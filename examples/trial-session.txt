@@ -1,0 +1,146 @@
+CitePilot trial session, real CLI output, offline demo mode (no Gemini key).
+Commands run one by one exactly as shown after each dollar sign.
+
+$ python cli.py "sample sources"
+Plan: store the source, then verify it saved.
+[offline demo mode (no Gemini key set)] tool=add_source verified=True
+Loaded sample sources: [S1] Solar Cost Report 2024, [S2] Home Energy Study, [S3] Grid Storage Brief. Try: ask what does solar cost per watt?
+
+$ python cli.py "list sources"
+Plan: understand the request, use the right tool, report back.
+[offline demo mode (no Gemini key set)] tool=list_sources verified=True
+Your sources:
+- [S1] Solar Cost Report 2024 (sample)
+- [S2] Home Energy Study (sample)
+- [S3] Grid Storage Brief (sample)
+
+$ python cli.py "ask what does solar cost per watt?"
+Plan: search your sources, rank matching sentences, cite each claim.
+[offline demo mode (no Gemini key set)] tool=ask verified=True
+From your sources:
+- Rooftop solar systems cost $3.40 per watt installed according to installer invoices gathered in 2025. [S2]
+- The average installed cost of rooftop solar fell to $2.80 per watt in 2024, down from $3.10 per watt in 2022. [S1]
+- The study shows households saved $1,400 per year on electricity bills after installing solar. [S2]
+- The report found that solar payback periods shortened to 7 years in sunny states. [S1]
+- Solar farms paired with batteries delivered power during evening peaks. [S3]
+Cited: [S1], [S2], [S3].
+
+$ python cli.py "ask how did battery storage prices change?"
+Plan: search your sources, rank matching sentences, cite each claim.
+[offline demo mode (no Gemini key set)] tool=ask verified=True
+From your sources:
+- Battery storage prices fell 18 percent in one year. [S2]
+- Battery storage adds about $900 per kilowatt hour of capacity. [S1]
+- Storage deployment grew 60 percent year over year. [S3]
+- The brief reports that battery costs will decide how fast solar replaces evening gas generation. [S3]
+Cited: [S1], [S2], [S3].
+
+$ python cli.py "ask what is the best recipe for banana bread?"
+Plan: search your sources, rank matching sentences, cite each claim.
+[offline demo mode (no Gemini key set)] tool=ask verified=True
+None of your 3 source(s) cover that, so I will not invent an answer. Add a source on this topic, or try follow up questions to see the gaps.
+
+$ python cli.py "summarize S1"
+Plan: pull the strongest sentences from your sources, with citations.
+[offline demo mode (no Gemini key set)] tool=summarize verified=True
+Summary of [S1] Solar Cost Report 2024:
+- The average installed cost of rooftop solar fell to $2.80 per watt in 2024, down from $3.10 per watt in 2022. [S1]
+- The report found that solar payback periods shortened to 7 years in sunny states. [S1]
+- Installers reported that permitting delays added 45 days to typical projects in 2024. [S1]
+
+$ python cli.py "claims S2"
+Plan: extract numeric, dated, and strong verb claims from that source.
+[offline demo mode (no Gemini key set)] tool=claims verified=True
+Key claims in [S2] Home Energy Study:
+- Author Daniel Osei, 2025. [S2]
+- Rooftop solar systems cost $3.40 per watt installed according to installer invoices gathered in 2025. [S2]
+- Panel efficiency for budget modules stayed near 20 percent. [S2]
+- The study shows households saved $1,400 per year on electricity bills after installing solar. [S2]
+- Battery storage prices fell 18 percent in one year. [S2]
+
+$ python cli.py "compare S1 and S2"
+Plan: line up shared topics, unique points, and possible numeric conflicts.
+[offline demo mode (no Gemini key set)] tool=compare verified=True
+Comparing [S1] Solar Cost Report 2024 with [S2] Home Energy Study:
+Shared topics: cost, installed, panel, rooftop, solar, watt.
+Only in [S1]: average, fell, march, nair, priya, published.
+Only in [S2]: author, daniel, osei, percent, systems, year.
+Possible numeric conflicts (check the context, these may measure different things):
+- 'battery' appears with 900 in [S1] and 18 in [S2].
+- 'cost' appears with 2.80, 2022, 2024, 3.10 in [S1] and 2025, 3.40 in [S2].
+- 'efficiency' appears with 2024, 22 in [S1] and 20 in [S2].
+- 'fell' appears with 2.80, 2022, 2024, 3.10 in [S1] and 18 in [S2].
+- 'installed' appears with 2.80, 2022, 2024, 3.10 in [S1] and 2025, 3.40 in [S2].
+
+$ python cli.py "credibility S1"
+Plan: run the credibility checklist on that source.
+[offline demo mode (no Gemini key set)] tool=credibility verified=True
+Credibility checklist for [S1] Solar Cost Report 2024: 6 of 6 signals present.
+This is a checklist of signals, not a truth verdict.
+- names an author: yes
+- carries a date or year: yes
+- gives concrete numbers: yes
+- links to further evidence: yes
+- has real length (400+ characters): yes
+- multiple full sentences: yes
+
+$ python cli.py "follow up questions"
+Plan: check open follow ups and gaps between sources.
+[offline demo mode (no Gemini key set)] tool=followup verified=True
+Follow up questions worth researching:
+- Only [S3] mentions 'evening'. What do other sources say about evening?
+- Only [S3] mentions 'batteries'. What do other sources say about batteries?
+- Only [S1] mentions 'adds'. What do other sources say about adds?
+- Only [S1] mentions 'example'. What do other sources say about example?
+- Only [S1] mentions 'nair'. What do other sources say about nair?
+
+$ python cli.py "remember question What will rooftop solar cost in 2026?"
+Plan: update your open follow up list and verify it saved.
+[offline demo mode (no Gemini key set)] tool=followup verified=True
+Saved as an open follow up: What will rooftop solar cost in 2026?
+
+$ python cli.py "set preference brief length short"
+Plan: understand the request, use the right tool, report back.
+[offline demo mode (no Gemini key set)] tool=memory verified=True
+Remembered: brief length is short.
+
+$ python cli.py "brief"
+Plan: pull the strongest sentences from your sources, with citations.
+[offline demo mode (no Gemini key set)] tool=brief verified=True
+Research brief across 3 source(s):
+
+Summary of [S1] Solar Cost Report 2024:
+- The average installed cost of rooftop solar fell to $2.80 per watt in 2024, down from $3.10 per watt in 2022. [S1]
+
+Summary of [S2] Home Energy Study:
+- The study shows households saved $1,400 per year on electricity bills after installing solar. [S2]
+
+Summary of [S3] Grid Storage Brief:
+- The brief reports that battery costs will decide how fast solar replaces evening gas generation. [S3]
+
+$ python cli.py "briefing"
+Plan: gather today's sources, open follow ups, and top claims.
+[offline demo mode (no Gemini key set)] tool=briefing verified=True
+Daily research briefing for 2026-12-19.
+Sources in your library: 3 (3 added today).
+- Added [S1] Solar Cost Report 2024
+- Added [S2] Home Energy Study
+- Added [S3] Grid Storage Brief
+Open follow ups: 1.
+- What will rooftop solar cost in 2026?
+Top claims right now:
+- By Priya Nair, published March 2024. [S1]
+- The average installed cost of rooftop solar fell to $2.80 per watt in 2024, down from $3.10 per watt in 2022. [S1]
+- Panel efficiency reached 22 percent for mainstream modules in 2024. [S1]
+
+$ python cli.py "list follow ups"
+Plan: update your open follow up list and verify it saved.
+[offline demo mode (no Gemini key set)] tool=followup verified=True
+Open follow ups:
+1. What will rooftop solar cost in 2026?
+
+$ python cli.py "speak Research briefing ready"
+Plan: understand the request, use the right tool, report back.
+[offline demo mode (no Gemini key set)] tool=voice verified=True
+Voice output is not available on this device, so here is the text instead: Research briefing ready
+
